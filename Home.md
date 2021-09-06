@@ -2,7 +2,7 @@
 
 Unity Editor allows us to design and create ui objects in any `Scene`. These objects need to be placed in a `Canvas` component and premade ui elements like `Button` and `Text` can be created in the active scene. Any `MonoBehaviour` object that lives in the scene can be saved as a `Prefab` . That allows us to use them in multiple scenes, instantiate in runtime or achieve [nested prefabs and variants]([https://docs.unity3d.com/Manual/NestedPrefabs.html](https://docs.unity3d.com/Manual/NestedPrefabs.html)) introduced in  2018.3 version.
 
-[[https://github.com/cemuka/quill/blob/main/img/unity_editor_ui_objects.png|alt= unity_editor_ui_objects]]
+[[https://github.com/cemuka/quill/blob/master/img/unity_editor_ui_objects.png|alt= unity_editor_ui_objects]]
 
 This workflow is visually easy to prototype and design. Especially static elements in the scene like a background or a label that sits in the scene. But the dynamic control or runtime manipulation of scene elements via code can be overwhelming. Each element needs to be referenced before the application started from the scene or in the runtime, searching through the scene or any `MonoBehaviour` via `GetComponent<T>` methods. 
 
@@ -69,7 +69,7 @@ label.text = "Hello!";
 
 That works but you know that it must be placed in a `Canvas` and you would needed more when you make more complex objects like `Button` or `Dropdown`. Its just a bunch of nested objects and attached components like image, text and button.
 
-![button_hierarchy](./img/button_hierarchy.png)
+[[https://github.com/cemuka/quill/blob/master/img/button_hierarchy.png |alt= button_hierarchy.png]]
 
 This is how I started to create quill. I wanted to create the elements I need in one line without going back and fourth between editor and code, referencing and managing all objects and wrappers, so on. Quill does not try to replace Unity UI. It only provides an api to achieve the programmatic functionality I described above. 
 
@@ -80,7 +80,7 @@ Here is the label and button:
         ...
     }
 ```
-![quil label](./img/quill_label.png)
+[[https://github.com/cemuka/quill/blob/master/img/quill_label.png |alt= quill_label.png]]
 ```cs
     public class QuillButton : Button, IQuillElement
     {
@@ -91,7 +91,7 @@ Here is the label and button:
     }
 ```
 
-[[https://github.com/cemuka/quill/blob/main/img/quill_button.png |alt= quill_button.png]]
+[[https://github.com/cemuka/quill/blob/master/img/quill_button.png |alt= quill_button.png]]
 
 So every quill component is derived from the unity ui class itself. Then you would use the way you use normally.
 
